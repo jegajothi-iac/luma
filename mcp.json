@@ -1,0 +1,16 @@
+{
+  "servers": {
+    "calendar": {
+      "command": "uv",
+      "args": ["run", "python", "connectors/calendar_server.py"],
+      "env": ["CALENDAR_ICS_URL"],
+      "tools": {"list_events": "read"}
+    },
+    "mail": {
+      "command": "uv",
+      "args": ["run", "python", "connectors/mail_server.py"],
+      "env": ["IMAP_HOST", "IMAP_USER", "IMAP_PASSWORD", "IMAP_DRAFTS"],
+      "tools": {"recent_mail": "read", "read_mail": "read", "save_draft": "write"}
+    }
+  }
+}

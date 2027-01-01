@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nodestra</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <form id="login" hidden>
+    <h1>Nodestra</h1>
+    <label>Access token <input id="token" type="password" autocomplete="current-password" required></label>
+    <button>Sign in</button>
+    <p id="login-error" role="alert"></p>
+  </form>
+
+  <div id="app" hidden>
+    <nav id="side">
+      <button id="new-chat">New chat</button>
+      <ul id="chats"></ul>
+      <div id="panel-buttons"></div>
+      <button id="sign-out">Sign out</button>
+    </nav>
+    <main>
+      <header><button id="menu" aria-label="Menu">☰</button><select id="model" aria-label="Model"></select></header>
+      <section id="panel" hidden></section>
+      <section id="log" aria-live="polite"></section>
+      <section id="approvals"></section>
+      <form id="composer">
+        <div id="thumbs"></div>
+        <textarea id="text" rows="2" placeholder="Ask, or give me something to do"></textarea>
+        <div class="row">
+          <label class="button">Image<input id="image" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden></label>
+          <button type="button" id="mic" hidden>Speak</button>
+          <label id="aloud-label" hidden><input type="checkbox" id="aloud"> Read aloud</label>
+          <button type="button" id="stop" hidden>Stop</button>
+          <button id="send">Send</button>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
